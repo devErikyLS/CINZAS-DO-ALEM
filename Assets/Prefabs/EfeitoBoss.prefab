@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1162096968731961747
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2808056616817498673}
+  - component: {fileID: 1615582508095508436}
+  m_Layer: 0
+  m_Name: EfeitoSequenciaRaio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2808056616817498673
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162096968731961747}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1615582508095508436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162096968731961747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7084d49917a64149bd9861ac16a6fe6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Effects.EfeitoSequenciaRaio
+  spritesRaio: BossEffect/Foundry/LightningBoltFlight/sprite-sheet
+  quadrosPorSegundoRaio: 16.67
+  duracaoQueda: 0.38
+  inicioRaio: {x: 0, y: 3, z: 0}
+  fimRaio: {x: 0, y: 0, z: 0}
+  escalaRaio: {x: 0.4, y: 0.4, z: 1}
+  rotacaoRaio: -90
+  corRaio: {r: 1, g: 1, b: 1, a: 1}
+  spritesImpacto: BossEffect/Foundry/LightningBoltImpact/sprite-sheet
+  quadrosPorSegundoImpacto: 16.67
+  atrasoImpacto: 0
+  offsetImpacto: {x: 0, y: 0, z: 0}
+  escalaImpacto: {x: 0.35, y: 0.35, z: 1}
+  rotacaoImpacto: 0
+  corImpacto: {r: 1, g: 1, b: 1, a: 1}
+  spritesFumaca: BossEffect/Foundry/SootBurst/sprite-sheet
+  quadrosPorSegundoFumaca: 14.29
+  atrasoFumaca: 0.05
+  offsetFumaca: {x: 0, y: 0.15, z: 0}
+  escalaFumaca: {x: 0.3, y: 0.3, z: 1}
+  rotacaoFumaca: 0
+  corFumaca: {r: 1, g: 1, b: 1, a: 1}
+  reproduzirAoIniciar: 1
+  destruirAoTerminar: 1
+  camadaOrdenacao: Default
+  ordemOrdenacao: 110
