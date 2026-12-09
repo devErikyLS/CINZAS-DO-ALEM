@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Game.Combate
 {
     /// <summary>Recebe dano e controla a vida e a morte de um personagem.</summary>
-    public sealed class Vida : MonoBehaviour
+    public sealed class Vida : MonoBehaviour, IDamageable
     {
         [SerializeField, Min(1f), InspectorName("Vida máxima")] private float maxHealth = 3f;
         [SerializeField, InspectorName("Destruir ao morrer")] private bool destroyOnDeath = true;
@@ -60,6 +60,8 @@ namespace Game.Combate
             currentHealth = maxHealth;
         }
 
+        public void TakeDamage(float amount) => ReceberDano(amount);
+
         public void ReceberDano(float amount)
         {
             if (isDead || amount <= 0f)
@@ -100,3 +102,4 @@ namespace Game.Combate
         }
     }
 }
+
