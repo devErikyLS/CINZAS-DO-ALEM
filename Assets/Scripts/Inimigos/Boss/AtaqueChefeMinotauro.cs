@@ -204,6 +204,48 @@ namespace Game.Enemies
             return alvo != null ? alvo.position.y - 0.5f : transform.position.y - 0.5f;
         }
 
+        internal bool TentarObterPontoNoChao(float x, out Vector2 ponto)
+        {
+            ponto = default;
+            if (alvo == null)
+                return false;
+
+            Rigidbody2D corpoAlvo = alvo.GetComponentInParent<Rigidbody2D>();
+            Vector2 origem = new Vector2(x, Mathf.Max(alvo.position.y, transform.position.y) + 100f);
+            RaycastHit2D[] impactos = Physics2D.RaycastAll(origem, Vector2.down);
+            float menorDistancia = float.PositiveInfinity;
+            bool encontrouChao = false;
+
+            foreach (RaycastHit2D impacto in impactos)
+            {
+                Collider2D colisor = impacto.collider;
+                if (colisor == null || colisor.isTrigger ||
+                    colisor.attachedRigidbody == corpoAlvo || impacto.normal.y < 0.45f ||
+                    impacto.distance >= menorDistancia)
+                    continue;
+
+                ponto = impacto.point;
+                menorDistancia = impacto.distance;
+                encontrouChao = true;
+            }
+
+            return encontrouChao;
+        }
+
+        internal float AlturaAlvoAcimaDoChao()
+        {
+            if (alvo == null)
+                return 0f;
+
+            Collider2D colisor = vidaAlvo != null
+                ? vidaAlvo.GetComponentInChildren<Collider2D>()
+                : alvo.GetComponentInChildren<Collider2D>();
+            if (colisor == null || !TentarObterPontoNoChao(alvo.position.x, out Vector2 chao))
+                return 0f;
+
+            return Mathf.Max(0f, colisor.bounds.min.y - chao.y);
+        }
+
         internal void AplicarDanoNaArea(Vector2 centro, Vector2 tamanho, float amount)
         {
             if (vidaAlvo == null || vidaAlvo.EstaMorto)

@@ -1,18 +1,15 @@
 using System;
 using UnityEngine;
 
-namespace Game.Combate
+namespace Game.Combat
 {
-    /// <summary>Projétil mágico visível, com alcance limitado, lançado pelo mago.</summary>
+    /// <summary>Visible, finite-range magic projectile fired by the ground mage.</summary>
     [RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D), typeof(SpriteRenderer))]
-    public sealed class ProjetilMagico2D : MonoBehaviour
+    public sealed class MagicProjectile2D : MonoBehaviour
     {
-        private const float PooledImpactDuration = 0.18f;
-        private const float PooledImpactLift = 0.3f;
-
         private Rigidbody2D body;
-        private Vida target;
-        private Vida owner;
+        private Damageable target;
+        private Damageable owner;
         private SpriteRenderer spriteRenderer;
         private CircleCollider2D hitbox;
         private float damage;
@@ -24,9 +21,8 @@ namespace Game.Combate
         private bool impacting;
         private float impactRadius;
         private float impactDurationRemaining;
-        private int interpolationRestoreSteps;
         private Vector2 plannedImpactPosition;
-        private Action<ProjetilMagico2D> pooledReturn;
+        private Action<MagicProjectile2D> pooledReturn;
         private Sprite[] projectileFrames;
         private float frameTimer;
         private int frameIndex;
@@ -35,14 +31,14 @@ namespace Game.Combate
         private string visualFramePrefix;
         private int visualFrameCount;
 
-        public void Lancar(Vector2 direction, Vida targetHealth, Vida ownerHealth,
+        public void Launch(Vector2 direction, Damageable targetHealth, Damageable ownerHealth,
             float projectileDamage, float speed, float range)
         {
-            Lancar(direction, targetHealth, ownerHealth, projectileDamage, speed, range,
+            Launch(direction, targetHealth, ownerHealth, projectileDamage, speed, range,
                 null, null, 0);
         }
 
-        public void Lancar(Vector2 direction, Vida targetHealth, Vida ownerHealth,
+        public void Launch(Vector2 direction, Damageable targetHealth, Damageable ownerHealth,
             float projectileDamage, float speed, float range, string effectResourceFolder,
             string effectFramePrefix, int effectFrameCount)
         {
@@ -72,9 +68,9 @@ namespace Game.Combate
             launched = true;
         }
 
-        public void LancarEmArea(Vector2 impactPosition, Vida targetHealth,
-            Vida ownerHealth, float projectileDamage, float speed, float radius,
-            Action<ProjetilMagico2D> returnAction, string effectResourceFolder,
+        public void LaunchPooled(Vector2 impactPosition, Damageable targetHealth,
+            Damageable ownerHealth, float projectileDamage, float speed, float radius,
+            Action<MagicProjectile2D> returnAction, string effectResourceFolder,
             string effectFramePrefix, int effectFrameCount)
         {
             pooledMode = true;
@@ -84,13 +80,7 @@ namespace Game.Combate
             damage = Mathf.Max(0f, projectileDamage);
             impactRadius = Mathf.Max(0.1f, radius);
             plannedImpactPosition = impactPosition;
-
-            
-            body.interpolation = RigidbodyInterpolation2D.None;
-            body.linearVelocity = Vector2.zero;
             body.position = transform.position;
-            interpolationRestoreSteps = 2;
-
             maximumDistance = Mathf.Max(0.1f, Vector2.Distance(body.position, impactPosition) + 1f);
             distanceTravelled = 0f;
             pooledReturn = returnAction;
@@ -129,9 +119,6 @@ namespace Game.Combate
 
         private void FixedUpdate()
         {
-            if (interpolationRestoreSteps > 0 && --interpolationRestoreSteps == 0 && !impacting)
-                body.interpolation = RigidbodyInterpolation2D.Interpolate;
-
             if (impacting)
             {
                 impactDurationRemaining -= Time.fixedDeltaTime;
@@ -148,6 +135,7 @@ namespace Game.Combate
             previousPosition = currentPosition;
             if (pooledMode && currentPosition.y <= plannedImpactPosition.y)
             {
+                body.position = plannedImpactPosition;
                 StartPooledImpact(plannedImpactPosition);
                 return;
             }
@@ -163,14 +151,6 @@ namespace Game.Combate
 
         private void Update()
         {
-            if (impacting && spriteRenderer != null)
-            {
-                
-                float t = 1f - Mathf.Clamp01(impactDurationRemaining / PooledImpactDuration);
-                transform.localScale = Vector3.one * Mathf.Lerp(1.05f, 1.5f, t);
-                spriteRenderer.color = new Color(1f, 0.82f, 0.28f, 1f - t);
-            }
-
             if (projectileFrames == null || projectileFrames.Length == 0)
                 return;
 
@@ -189,17 +169,22 @@ namespace Game.Combate
             if (!launched || other.isTrigger)
                 return;
 
-        
+            Damageable hit = other.GetComponentInParent<Damageable>();
             if (pooledMode)
-                return;
-
-            Vida hit = other.GetComponentInParent<Vida>();
-            if (hit != null)
             {
-                if (hit == owner || hit != target || hit.EstaMorto)
+                if (hit == owner || hit == target)
                     return;
 
-                hit.ReceberDano(damage);
+                StartPooledImpact(body.position);
+                return;
+            }
+
+            if (hit != null)
+            {
+                if (hit == owner || hit != target || hit.IsDead)
+                    return;
+
+                hit.TakeDamage(damage);
                 Destroy(gameObject);
                 return;
             }
@@ -208,7 +193,7 @@ namespace Game.Combate
             Destroy(gameObject);
         }
 
-        public void CancelarArea()
+        public void CancelPooled()
         {
             if (!pooledMode)
                 return;
@@ -232,17 +217,15 @@ namespace Game.Combate
 
             launched = false;
             impacting = true;
-            impactDurationRemaining = PooledImpactDuration;
+            impactDurationRemaining = 0.18f;
             body.linearVelocity = Vector2.zero;
-            
-            body.interpolation = RigidbodyInterpolation2D.None;
-            body.position = impactPosition + Vector2.up * PooledImpactLift;
+            body.position = impactPosition;
             hitbox.enabled = false;
             if (spriteRenderer != null)
                 spriteRenderer.color = new Color(1f, 0.82f, 0.28f, 1f);
             transform.localScale = Vector3.one * 1.05f;
 
-            if (target != null && !target.EstaMorto)
+            if (target != null && !target.IsDead)
             {
                 Collider2D targetCollider = target.GetComponent<Collider2D>();
                 if (targetCollider == null)
@@ -252,7 +235,7 @@ namespace Game.Combate
                     ? targetCollider.ClosestPoint(impactPosition)
                     : (Vector2)target.transform.position;
                 if ((closestPoint - impactPosition).sqrMagnitude <= impactRadius * impactRadius)
-                    target.ReceberDano(damage);
+                    target.TakeDamage(damage);
             }
         }
 
@@ -264,7 +247,6 @@ namespace Game.Combate
             launched = false;
             impacting = false;
             pooledMode = false;
-            interpolationRestoreSteps = 0;
             body.linearVelocity = Vector2.zero;
             hitbox.enabled = false;
             target = null;
@@ -272,7 +254,7 @@ namespace Game.Combate
             if (spriteRenderer != null)
                 spriteRenderer.color = Color.white;
 
-            Action<ProjetilMagico2D> returnAction = pooledReturn;
+            Action<MagicProjectile2D> returnAction = pooledReturn;
             pooledReturn = null;
             returnAction?.Invoke(this);
         }
