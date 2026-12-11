@@ -1,0 +1,641 @@
+fileFormatVersion: 2
+guid: cf07001b76c87984faee5f3810f9b1d2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3970589427392028295
+    second: ArchDemonBasicAtk001-Sheet_0
+  - first:
+      213: 1188886742568398702
+    second: ArchDemonBasicAtk001-Sheet_1
+  - first:
+      213: 482797791953838701
+    second: ArchDemonBasicAtk001-Sheet_2
+  - first:
+      213: -5744554377020702508
+    second: ArchDemonBasicAtk001-Sheet_3
+  - first:
+      213: -6006621870850466
+    second: ArchDemonBasicAtk001-Sheet_4
+  - first:
+      213: -7544396562254309787
+    second: ArchDemonBasicAtk001-Sheet_5
+  - first:
+      213: 8528477237256036597
+    second: ArchDemonBasicAtk001-Sheet_6
+  - first:
+      213: -8376795314478499838
+    second: ArchDemonBasicAtk001-Sheet_7
+  - first:
+      213: -811898465591105187
+    second: ArchDemonBasicAtk001-Sheet_8
+  - first:
+      213: -6361741082343469371
+    second: ArchDemonBasicAtk001-Sheet_9
+  - first:
+      213: -5739081026707015955
+    second: ArchDemonBasicAtk001-Sheet_10
+  - first:
+      213: 4231244313269118369
+    second: ArchDemonBasicAtk001-Sheet_11
+  - first:
+      213: 4344151244158979492
+    second: ArchDemonBasicAtk001-Sheet_12
+  - first:
+      213: 7483552688837789658
+    second: ArchDemonBasicAtk001-Sheet_13
+  - first:
+      213: -2630097841353598230
+    second: ArchDemonBasicAtk001-Sheet_14
+  - first:
+      213: -8533323726953872733
+    second: ArchDemonBasicAtk001-Sheet_15
+  - first:
+      213: -4744242367512151502
+    second: ArchDemonBasicAtk001-Sheet_16
+  - first:
+      213: 2059169498478239601
+    second: ArchDemonBasicAtk001-Sheet_17
+  - first:
+      213: 3165120008805079125
+    second: ArchDemonBasicAtk001-Sheet_18
+  - first:
+      213: 2000012696395373265
+    second: ArchDemonBasicAtk001-Sheet_19
+  - first:
+      213: 7725931538990721965
+    second: ArchDemonBasicAtk001-Sheet_20
+  - first:
+      213: -8694601853064295563
+    second: ArchDemonBasicAtk001-Sheet_21
+  - first:
+      213: -6280515551708210713
+    second: ArchDemonBasicAtk001-Sheet_22
+  - first:
+      213: -175817507333147376
+    second: ArchDemonBasicAtk001-Sheet_23
+  - first:
+      213: 4101262595908918167
+    second: ArchDemonBasicAtk001-Sheet_24
+  - first:
+      213: 3906155987040631856
+    second: ArchDemonBasicAtk001-Sheet_25
+  - first:
+      213: 4758886579876564594
+    second: ArchDemonBasicAtk001-Sheet_26
+  - first:
+      213: 6969032946581625607
+    second: ArchDemonBasicAtk001-Sheet_27
+  - first:
+      213: -3442594697941840775
+    second: ArchDemonBasicAtk001-Sheet_28
+  - first:
+      213: 3858740053873773798
+    second: ArchDemonBasicAtk001-Sheet_29
+  - first:
+      213: 3846528743843525872
+    second: ArchDemonBasicAtk001-Sheet_30
+  - first:
+      213: -3992399264991492348
+    second: ArchDemonBasicAtk001-Sheet_31
+  - first:
+      213: -1653630675152714288
+    second: ArchDemonBasicAtk001-Sheet_32
+  - first:
+      213: -5794778844162922957
+    second: ArchDemonBasicAtk001-Sheet_33
+  - first:
+      213: -6702793205231793216
+    second: ArchDemonBasicAtk001-Sheet_34
+  - first:
+      213: -3136960049706291577
+    second: ArchDemonBasicAtk001-Sheet_35
+  - first:
+      213: -2965378585658467778
+    second: ArchDemonBasicAtk001-Sheet_36
+  - first:
+      213: 2909195106019648101
+    second: ArchDemonBasicAtk001-Sheet_37
+  - first:
+      213: 8171258698096392394
+    second: ArchDemonBasicAtk001-Sheet_38
+  - first:
+      213: 3905538782424030409
+    second: ArchDemonBasicAtk001-Sheet_39
+  - first:
+      213: 1164402332332406185
+    second: ArchDemonBasicAtk001-Sheet_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ArchDemonAttackFrame_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 128
+      alignment: 9
+      pivot: {x: 0.16796875, y: 0.375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37d162be8d1217a4d95bd9ecaa0be814
+      internalID: 685664610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonAttackFrame_01
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 128
+      alignment: 9
+      pivot: {x: 0.16796875, y: 0.3828125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce09ecd2b9aa9c544976570a79b6b4ec
+      internalID: -690680610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonAttackFrame_02
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 128
+      alignment: 9
+      pivot: {x: 0.16796875, y: 0.390625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1cd81cf5fde6d542a9a24f0925c863a
+      internalID: 462426427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonAttackFrame_03
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 128
+      alignment: 9
+      pivot: {x: 0.16796875, y: 0.3828125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3027ab31fbdb9fe408ef1c4cf0415cb7
+      internalID: 1522596324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonAttackFrame_04
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 128
+      alignment: 9
+      pivot: {x: 0.16796875, y: 0.375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94137e82afdbd1d439c08223bd25d7b2
+      internalID: 520348647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonAttackFrame_05
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 256
+        height: 128
+      alignment: 9
+      pivot: {x: 0.16796875, y: 0.375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dcc250f9ccfe604492c07367c67a4e5
+      internalID: -92186143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonAttackFrame_06
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 256
+        height: 128
+      alignment: 9
+      pivot: {x: 0.16796875, y: 0.375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26a8cee41ee44bc4980ca870f34e7628
+      internalID: 1017223345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonAttackFrame_07
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 128
+      alignment: 9
+      pivot: {x: 0.16796875, y: 0.3828125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 620ca3474a0136d42b1fb75eaf907ea8
+      internalID: -1782198440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonAttackFrame_08
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 256
+        height: 128
+      alignment: 9
+      pivot: {x: 0.16796875, y: 0.3828125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d17f5ec036808264fa7b63b6c1e314c3
+      internalID: 1288813344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonAttackFrame_09
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 256
+        height: 128
+      alignment: 9
+      pivot: {x: 0.16796875, y: 0.3828125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c691f4def22edfb48a442e873f4718d4
+      internalID: 2044058641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonAttackFrame_10
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 0
+        width: 256
+        height: 128
+      alignment: 9
+      pivot: {x: 0.16796875, y: 0.3828125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92fc1d43c3a357b408b87f25ba69d019
+      internalID: -616501540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonAttackFrame_11
+      rect:
+        serializedVersion: 2
+        x: 2816
+        y: 0
+        width: 256
+        height: 128
+      alignment: 9
+      pivot: {x: 0.16796875, y: 0.3828125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e24fe3a5d23635142afd21f5ec574c25
+      internalID: 1694108849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonAttackFrame_12
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 0
+        width: 256
+        height: 128
+      alignment: 9
+      pivot: {x: 0.16796875, y: 0.3828125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1529d29f3c4f1db4f9ba586908631a53
+      internalID: 1856831894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonAttackFrame_13
+      rect:
+        serializedVersion: 2
+        x: 3328
+        y: 0
+        width: 256
+        height: 128
+      alignment: 9
+      pivot: {x: 0.16796875, y: 0.375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 604d7a4b648e31d448f7c65971f64ce2
+      internalID: 541654587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonAttackFrame_14
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 0
+        width: 256
+        height: 128
+      alignment: 9
+      pivot: {x: 0.16796875, y: 0.375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d71b00abecf0c04eb57de8119beb22f
+      internalID: 361258386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0eabcfe302033af4195f4a70b72d5316
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ArchDemonAttackFrame_00: 685664610
+      ArchDemonAttackFrame_01: -690680610
+      ArchDemonAttackFrame_02: 462426427
+      ArchDemonAttackFrame_03: 1522596324
+      ArchDemonAttackFrame_04: 520348647
+      ArchDemonAttackFrame_05: -92186143
+      ArchDemonAttackFrame_06: 1017223345
+      ArchDemonAttackFrame_07: -1782198440
+      ArchDemonAttackFrame_08: 1288813344
+      ArchDemonAttackFrame_09: 2044058641
+      ArchDemonAttackFrame_10: -616501540
+      ArchDemonAttackFrame_11: 1694108849
+      ArchDemonAttackFrame_12: 1856831894
+      ArchDemonAttackFrame_13: 541654587
+      ArchDemonAttackFrame_14: 361258386
+      ArchDemonBasicAtk001-Sheet_0: -3970589427392028295
+      ArchDemonBasicAtk001-Sheet_1: 1188886742568398702
+      ArchDemonBasicAtk001-Sheet_10: -5739081026707015955
+      ArchDemonBasicAtk001-Sheet_11: 4231244313269118369
+      ArchDemonBasicAtk001-Sheet_12: 4344151244158979492
+      ArchDemonBasicAtk001-Sheet_13: 7483552688837789658
+      ArchDemonBasicAtk001-Sheet_14: -2630097841353598230
+      ArchDemonBasicAtk001-Sheet_15: -8533323726953872733
+      ArchDemonBasicAtk001-Sheet_16: -4744242367512151502
+      ArchDemonBasicAtk001-Sheet_17: 2059169498478239601
+      ArchDemonBasicAtk001-Sheet_18: 3165120008805079125
+      ArchDemonBasicAtk001-Sheet_19: 2000012696395373265
+      ArchDemonBasicAtk001-Sheet_2: 482797791953838701
+      ArchDemonBasicAtk001-Sheet_20: 7725931538990721965
+      ArchDemonBasicAtk001-Sheet_21: -8694601853064295563
+      ArchDemonBasicAtk001-Sheet_22: -6280515551708210713
+      ArchDemonBasicAtk001-Sheet_23: -175817507333147376
+      ArchDemonBasicAtk001-Sheet_24: 4101262595908918167
+      ArchDemonBasicAtk001-Sheet_25: 3906155987040631856
+      ArchDemonBasicAtk001-Sheet_26: 4758886579876564594
+      ArchDemonBasicAtk001-Sheet_27: 6969032946581625607
+      ArchDemonBasicAtk001-Sheet_28: -3442594697941840775
+      ArchDemonBasicAtk001-Sheet_29: 3858740053873773798
+      ArchDemonBasicAtk001-Sheet_3: -5744554377020702508
+      ArchDemonBasicAtk001-Sheet_30: 3846528743843525872
+      ArchDemonBasicAtk001-Sheet_31: -3992399264991492348
+      ArchDemonBasicAtk001-Sheet_32: -1653630675152714288
+      ArchDemonBasicAtk001-Sheet_33: -5794778844162922957
+      ArchDemonBasicAtk001-Sheet_34: -6702793205231793216
+      ArchDemonBasicAtk001-Sheet_35: -3136960049706291577
+      ArchDemonBasicAtk001-Sheet_36: -2965378585658467778
+      ArchDemonBasicAtk001-Sheet_37: 2909195106019648101
+      ArchDemonBasicAtk001-Sheet_38: 8171258698096392394
+      ArchDemonBasicAtk001-Sheet_39: 3905538782424030409
+      ArchDemonBasicAtk001-Sheet_4: -6006621870850466
+      ArchDemonBasicAtk001-Sheet_40: 1164402332332406185
+      ArchDemonBasicAtk001-Sheet_5: -7544396562254309787
+      ArchDemonBasicAtk001-Sheet_6: 8528477237256036597
+      ArchDemonBasicAtk001-Sheet_7: -8376795314478499838
+      ArchDemonBasicAtk001-Sheet_8: -811898465591105187
+      ArchDemonBasicAtk001-Sheet_9: -6361741082343469371
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
