@@ -68,34 +68,34 @@ Cinzas-do-Alem/
 <table>
   <tr>
     <td align="center" width="33%">
-      <img src="README-assets/Team/eriky.jpeg" alt="Eriky" width="120" style="border-radius:50%;"><br>
+      <img src="README-assets/Team/Eriky.jpeg" alt="Eriky" width="120" style="border-radius:50%;"><br>
       <strong>Eriky</strong><br>
       <sub>Game Designer</sub>
     </td>
     <td align="center" width="33%">
-      <img src="README-assets/Team/erivan.jpeg" alt="Erivan" width="120" style="border-radius:50%;"><br>
+      <img src="README-assets/Team/Erivan.jpeg" alt="Erivan" width="120" style="border-radius:50%;"><br>
       <strong>Erivan</strong><br>
       <sub>Audio Designer</sub>
     </td>
     <td align="center" width="33%">
-      <img src="README-assets/Team/kelvyn.jpeg" alt="Kelvyn" width="120" style="border-radius:50%;"><br>
+      <img src="README-assets/Team/Kelvyn.jpeg" alt="Kelvyn" width="120" style="border-radius:50%;"><br>
       <strong>Kelvyn</strong><br>
       <sub>Artist &amp; Animator</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <img src="README-assets/Team/lucas.jpeg" alt="Lucas" width="120" style="border-radius:50%;"><br>
+      <img src="README-assets/Team/Lucas.jpeg" alt="Lucas" width="120" style="border-radius:50%;"><br>
       <strong>Lucas</strong><br>
       <sub>Programmer</sub>
     </td>
     <td align="center" width="33%">
-      <img src="README-assets/Team/renan.jpeg" alt="Renan" width="120" style="border-radius:50%;"><br>
+      <img src="README-assets/Team/Renan.jpeg" alt="Renan" width="120" style="border-radius:50%;"><br>
       <strong>Renan</strong><br>
       <sub>Level Designer</sub>
     </td>
     <td align="center" width="33%">
-      <img src="README-assets/Team/rogerio.jpeg" alt="Rogerio" width="120" style="border-radius:50%;"><br>
+      <img src="README-assets/Team/Rogerio.jpeg" alt="Rogerio" width="120" style="border-radius:50%;"><br>
       <strong>Rogerio</strong><br>
       <sub>Programmer</sub>
     </td>
