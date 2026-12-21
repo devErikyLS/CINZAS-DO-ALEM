@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class HurtboxJogador : MonoBehaviour
+public class HurtboxJogador : MonoBehaviour, IDamageable
 {
     private VidaJogador vidaJogador;
 
@@ -10,22 +10,24 @@ public class HurtboxJogador : MonoBehaviour
         vidaJogador = GetComponentInParent<VidaJogador>();
     }
 
-    // Use OnTriggerEnter(Collider outro) se o jogo for 3D
+    // Chamado por Minotauro, Esqueleto e projéteis que usam IDamageable
+    public void TakeDamage(float amount)
+    {
+        if (vidaJogador == null || amount <= 0f) return;
+        int danoInt = Mathf.Max(1, Mathf.RoundToInt(amount));
+        vidaJogador.ReceberDano(danoInt);
+    }
+
     private void OnTriggerEnter2D(Collider2D outro)
     {
+        if (vidaJogador == null) return;
+
         // Verifica se o objeto que encostou é um ataque de inimigo
         if (outro.CompareTag("AtaqueInimigo"))
         {
-            // Exemplo: se o ataque do inimigo tiver um script com o valor do dano
-            if (outro.TryGetComponent<AtaqueInimigoTeste>(out var ataque))
-            {
-                vidaJogador.ReceberDano(ataque.dano);
-            }
-            else
-            {
-                // Dano padrão caso o objeto seja apenas um espinho ou armadilha sem script
-                vidaJogador.ReceberDano(10);
-            }
+            // IDamageable não expõe o valor do dano como uma propriedade.
+            // Dano padrão para espinhos, armadilhas e colisões sem configuração específica.
+            vidaJogador.ReceberDano(10);
         }
     }
 }

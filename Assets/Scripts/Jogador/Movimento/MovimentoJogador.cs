@@ -13,9 +13,12 @@ public class PlayerMovement : MonoBehaviour
     private float proximoTempoRegen;
     private float direcaoOlhar = 1f;
 
+    AudioManager audioManager;
+
     [SerializeField] private float velocidadeMovimento = 5f;
     [SerializeField] private float forcaPulo = 7f;
     [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Animator animator;
 
     [Header("Corrida e Estamina")]
     [SerializeField] private float velocidadeCorrida = 8.5f;
@@ -23,15 +26,27 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float gastoEstaminaPorSegundo = 25f;
     [SerializeField] private float regenEstaminaPorSegundo = 18f;
     [SerializeField] private float tempoEsperaRegen = 0.8f;
+    [SerializeField] private HUDJogador hudJogador;
 
     [Header("Ground Check")]
     [SerializeField] private Transform checagemChao;
     [SerializeField] private float raioDeChecagemChao = 0.15f;
     [SerializeField] private LayerMask layerChao;
+    
+    private static readonly int HashVelocidade = Animator.StringToHash("Velocidade");
+    private static readonly int HashEstaCorrendo = Animator.StringToHash("EstaCorrendo");
+    private static readonly int HashNoChao = Animator.StringToHash("NoChao");
+    private static readonly int HashVelocidadeY = Animator.StringToHash("VelocidadeY");
+    private static readonly int HashPulou = Animator.StringToHash("Pulou");
 
     public float DirecaoOlhar => direcaoOlhar;
     public bool EstaNoChao => estaNoChao;
     public float EntradaHorizontal => entradaMovimento.x;
+
+    private void Awake()
+    {
+        audioManager = GameObject.FindGameObjectWithTag("Audio")?.GetComponent<AudioManager>();
+    }
 
     void Start()
     {
@@ -40,7 +55,12 @@ public class PlayerMovement : MonoBehaviour
 
         if (spriteRenderer == null)
         {
-            spriteRenderer = GetComponent<SpriteRenderer>();
+            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        }
+
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<Animator>();
         }
     }
 
@@ -61,10 +81,16 @@ public class PlayerMovement : MonoBehaviour
         if (tecla != null && tecla.spaceKey.wasPressedThisFrame && estaNoChao)
         {
             pulo = true;
+            if (animator != null)
+            {
+                animator.SetTrigger(HashPulou);
+            }
+            audioManager.PlaySFX(audioManager.pulo);
         }
 
         atualizarCorrida();
         atualizarEstamina();
+        atualizarAnimacoes();
     }
 
     private void FixedUpdate()
@@ -81,6 +107,20 @@ public class PlayerMovement : MonoBehaviour
 
         float velocidadeAtual = estaCorrendo ? velocidadeCorrida : velocidadeMovimento;
         rb.linearVelocity = new Vector2(entradaMovimento.x * velocidadeAtual, verticalVelocity);
+    }
+
+    private void atualizarAnimacoes()
+    {
+        if (animator == null) return;
+
+        float velocidadeHorizontal = movimentoBloqueado ? 0f : Mathf.Abs(entradaMovimento.x);
+        float velocidadeVertical = rb != null ? rb.linearVelocity.y : 0f;
+
+        animator.SetFloat(HashVelocidade, velocidadeHorizontal);
+        animator.SetBool(HashEstaCorrendo, estaCorrendo);
+        animator.SetBool(HashNoChao, estaNoChao);
+        animator.SetFloat(HashVelocidadeY, velocidadeVertical);
+
     }
 
     private void checarChao()
@@ -129,6 +169,7 @@ public class PlayerMovement : MonoBehaviour
         bool querCorrer = tecla != null && tecla.leftShiftKey.isPressed;
 
         estaCorrendo = querCorrer && estaNoChao && entradaMovimento.x != 0f && estaminaAtual > 0f;
+        hudJogador.AtualizarEstamina(estaminaAtual, estaminaMaxima);
     }
 
     private void atualizarEstamina()
@@ -146,6 +187,7 @@ public class PlayerMovement : MonoBehaviour
             estaminaAtual += regenEstaminaPorSegundo * Time.deltaTime;
             estaminaAtual = Mathf.Clamp(estaminaAtual, 0f, estaminaMaxima);
         }
+        hudJogador.AtualizarEstamina(estaminaAtual, estaminaMaxima);
     }
 
     public bool TemEstaminaSuficiente(float custo)
@@ -161,6 +203,7 @@ public class PlayerMovement : MonoBehaviour
         estaminaAtual -= custo;
         estaminaAtual = Mathf.Clamp(estaminaAtual, 0f, estaminaMaxima);
         proximoTempoRegen = Time.time + tempoEsperaRegen;
+        hudJogador.AtualizarEstamina(estaminaAtual, estaminaMaxima);
         return true;
     }
 

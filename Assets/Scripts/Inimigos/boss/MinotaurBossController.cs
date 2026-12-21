@@ -5,7 +5,7 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public sealed class MinotaurBossController : MonoBehaviour
 {
-    private enum State { Chase, HammerWindup, HammerRecovery, ChargeWindup, Charging, ChargeRecovery, Casting, MagicRecovery, Dead }
+    private enum State { Idle, Chase, HammerWindup, HammerRecovery, ChargeWindup, Charging, ChargeRecovery, Casting, MagicRecovery, Dead }
 
     private static readonly int IsMoving = Animator.StringToHash("IsMoving");
     private static readonly int IsDead = Animator.StringToHash("IsDead");
@@ -20,6 +20,14 @@ public sealed class MinotaurBossController : MonoBehaviour
     [SerializeField, Min(0f)] private float moveSpeed = 1.8f;
     [SerializeField, Min(0f)] private float preferredDistance = 2.1f;
     [SerializeField] private bool startsFacingRight = true;
+
+    [Header("Limites da arena (opcional)")]
+    [SerializeField] private Transform ledgeCheck;
+    [SerializeField, Min(0.05f)] private float ledgeCheckDistance = 0.6f;
+    [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private bool useArenaBoundsX = false;
+    [SerializeField] private float minArenaX = -10f;
+    [SerializeField] private float maxArenaX = 10f;
 
     [Header("Golpe de martelo")]
     [SerializeField, Min(0f)] private float hammerWindup = 0.38f;
@@ -60,18 +68,19 @@ public sealed class MinotaurBossController : MonoBehaviour
     {
         body = GetComponent<Rigidbody2D>();
         visual = GetComponentInChildren<SpriteRenderer>();
-        // O Animator que escreve m_Sprite precisa estar no mesmo objeto do SpriteRenderer.
-        // Buscar qualquer Animator primeiro pode selecionar um controlador na raiz sem renderer.
         animator = visual != null ? visual.GetComponent<Animator>() : GetComponentInChildren<Animator>();
         groundFilter = new ContactFilter2D { useTriggers = false };
         groundFilter.SetNormalAngle(45f, 135f);
         body.freezeRotation = true;
         body.gravityScale = Mathf.Max(1f, body.gravityScale);
+
         Game.Combate.Vida health = GetComponent<Game.Combate.Vida>();
         if (health != null) health.Morreu += Morrer;
+
         homeX = body.position.x;
         facingRight = startsFacingRight;
         SetFacing(facingRight);
+        state = State.Idle;
     }
 
     private void Start()
@@ -83,9 +92,32 @@ public sealed class MinotaurBossController : MonoBehaviour
     {
         if (state == State.Dead) return;
         if (player == null) FindPlayer();
-        if (player == null) { SetMoving(false); return; }
+
+        if (player == null)
+        {
+            if (attackRoutine == null) state = State.Idle;
+            SetMoving(false);
+            return;
+        }
 
         float distance = Vector2.Distance(player.position, transform.position);
+
+        // SÃ³ ativa/persegue quando o jogador entrar no detectionRange
+        if (attackRoutine == null)
+        {
+            if (distance > detectionRange)
+            {
+                state = State.Idle;
+                SetMoving(false);
+                return;
+            }
+
+            if (state == State.Idle)
+            {
+                state = State.Chase;
+            }
+        }
+
         if (state == State.Chase && distance <= detectionRange && attackRoutine == null)
         {
             if (attacksSinceMagic >= 2)
@@ -103,28 +135,67 @@ public sealed class MinotaurBossController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (state == State.Dead || state == State.Idle)
+        {
+            body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+            SetMoving(false);
+            return;
+        }
+
         if (state != State.Chase)
         {
-            body.linearVelocity = new Vector2(state == State.Charging ? (facingRight ? 1f : -1f) * chargeSpeed : 0f, body.linearVelocity.y);
-            SetMoving(state == State.Charging);
+            float vx = 0f;
+            if (state == State.Charging)
+            {
+                float dir = facingRight ? 1f : -1f;
+                if (CanMoveHorizontally(dir, chargeSpeed))
+                    vx = dir * chargeSpeed;
+            }
+            body.linearVelocity = new Vector2(vx, body.linearVelocity.y);
+            SetMoving(state == State.Charging && Mathf.Abs(vx) > 0.01f);
             return;
         }
 
         if (player == null)
         {
-            float offset = body.position.x - homeX;
-            float direction = Mathf.Abs(offset) > 1.4f ? -Mathf.Sign(offset) : 0f;
-            body.linearVelocity = new Vector2(direction * moveSpeed * 0.45f, body.linearVelocity.y);
-            SetMoving(direction != 0f);
+            state = State.Idle;
+            body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+            SetMoving(false);
             return;
         }
 
         float delta = player.position.x - transform.position.x;
         facingRight = delta >= 0f;
         SetFacing(facingRight);
+
         float move = Mathf.Abs(delta) > preferredDistance ? Mathf.Sign(delta) : 0f;
+        if (Mathf.Abs(move) > 0.01f && !CanMoveHorizontally(move, moveSpeed))
+        {
+            move = 0f;
+        }
+
         body.linearVelocity = new Vector2(move * moveSpeed, body.linearVelocity.y);
         SetMoving(move != 0f);
+    }
+
+    private bool CanMoveHorizontally(float dirX, float speed)
+    {
+        float nextX = body.position.x + Mathf.Sign(dirX) * speed * Time.fixedDeltaTime;
+
+        if (useArenaBoundsX && (nextX < minArenaX || nextX > maxArenaX))
+            return false;
+
+        if (ledgeCheck != null && groundLayer.value != 0)
+        {
+            float sign = Mathf.Sign(dirX);
+            float localOffsetX = Mathf.Abs(ledgeCheck.localPosition.x) * sign;
+            Vector2 checkOrigin = new Vector2(transform.position.x + localOffsetX, ledgeCheck.position.y);
+            RaycastHit2D hit = Physics2D.Raycast(checkOrigin, Vector2.down, ledgeCheckDistance, groundLayer);
+            if (hit.collider == null)
+                return false;
+        }
+
+        return true;
     }
 
     private IEnumerator HammerSequence()
@@ -281,7 +352,7 @@ public sealed class MinotaurBossController : MonoBehaviour
     private void SetFacing(bool right)
     {
         facingRight = right;
-        if (visual != null) visual.flipX = right; // Folhas do minotauro olham para a esquerda.
+        if (visual != null) visual.flipX = right;
     }
 
     private void SetMoving(bool moving)
@@ -297,7 +368,7 @@ public sealed class MinotaurBossController : MonoBehaviour
             GameObject found = GameObject.FindGameObjectWithTag(playerTag);
             if (found != null) player = found.transform;
         }
-        catch (UnityException) { /* Atribua o alvo no Inspector enquanto a tag Player não existir. */ }
+        catch (UnityException) { /* Atribua o alvo no Inspector enquanto a tag Player nÃ£o existir. */ }
     }
 
     public void ReceberDano(float amount) => GetComponent<Game.Combate.Vida>()?.ReceberDano(amount);
@@ -325,5 +396,11 @@ public sealed class MinotaurBossController : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, detectionRange);
         Gizmos.color = new Color(0.9f, 0.45f, 0.05f, 0.8f);
         Gizmos.DrawWireCube(transform.position + Vector3.right * (facingRight ? 1f : -1f) * (hammerHitbox.x * 0.5f + 0.45f), hammerHitbox);
+
+        if (ledgeCheck != null)
+        {
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawLine(ledgeCheck.position, ledgeCheck.position + Vector3.down * ledgeCheckDistance);
+        }
     }
 }

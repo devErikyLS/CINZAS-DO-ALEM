@@ -282,8 +282,8 @@ GameObject:
   - component: {fileID: 6979202883699884480}
   - component: {fileID: 397127517618851749}
   - component: {fileID: 3654426645972990075}
-  - component: {fileID: 4101561429277709756}
-  - component: {fileID: 1998327477078502828}
+  - component: {fileID: 7574596634561271690}
+  - component: {fileID: 7723059771272230355}
   m_Layer: 0
   m_Name: MinotaurBoss
   m_TagString: Untagged
@@ -373,7 +373,7 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 1.68}
   m_Size: {x: 1.9, y: 3.35}
   m_Direction: 0
---- !u!114 &4101561429277709756
+--- !u!114 &7574596634561271690
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -382,13 +382,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 6843262150019084109}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7025b80ad7662d8429ee10780427ca24, type: 3}
+  m_Script: {fileID: 11500000, guid: baf9c04be4e2ca543bb36c1c334c347e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Combate.Vida
-  maxHealth: 400
-  destroyOnDeath: 0
+  maxHealth: 200
+  destroyOnDeath: 1
   destroyDelay: 0
---- !u!114 &1998327477078502828
+--- !u!114 &7723059771272230355
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -397,7 +397,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6843262150019084109}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4a83c4ac01460094c9d6c15d05b82eb4, type: 3}
+  m_Script: {fileID: 11500000, guid: 994b856636361a14983e39f6809e046f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MinotaurBossController
   player: {fileID: 0}

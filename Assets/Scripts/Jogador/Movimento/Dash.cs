@@ -16,6 +16,9 @@ public class Dash : MonoBehaviour
     [SerializeField] private bool permitirDashNoAr = true;
     [SerializeField] private float fatorVelocidadeAoTerminar = 0.4f;
 
+    [Header("Animação")]
+    [SerializeField] private Animator animator;
+
     private Rigidbody2D rb;
     private PlayerMovement playerMovement;
 
@@ -24,11 +27,19 @@ public class Dash : MonoBehaviour
     private float proximoDashDisponivel;
     private float direcaoDash = 1f;
     private bool estaDandoDash;
+    [SerializeField] private HUDJogador hudJogador;
+
+    private static readonly int HashEstaDandoDash = Animator.StringToHash("EstaDandoDash");
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         playerMovement = GetComponent<PlayerMovement>();
+
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<Animator>();
+        }
 
         if (rb != null)
         {
@@ -89,6 +100,12 @@ public class Dash : MonoBehaviour
 
         playerMovement.DefinirBloqueioMovimento(true);
 
+        if (animator != null)
+        {
+            animator.SetBool(HashEstaDandoDash, true);
+    
+        }
+
         if (desativarGravidadeNoDash && rb != null)
         {
             rb.gravityScale = 0f;
@@ -104,6 +121,11 @@ public class Dash : MonoBehaviour
     {
         estaDandoDash = false;
         playerMovement.DefinirBloqueioMovimento(false);
+
+        if (animator != null)
+        {
+            animator.SetBool(HashEstaDandoDash, false);
+        }
 
         if (rb != null)
         {

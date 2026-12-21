@@ -58,6 +58,7 @@ namespace Game.Combate
         private void Awake()
         {
             currentHealth = maxHealth;
+            VidaAlterada?.Invoke(currentHealth, maxHealth);
         }
 
         public void TakeDamage(float amount) => ReceberDano(amount);

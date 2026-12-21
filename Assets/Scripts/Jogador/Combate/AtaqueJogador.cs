@@ -1,31 +1,44 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class AtaqueJogador : MonoBehaviour{
-
+public class AtaqueJogador : MonoBehaviour
+{
     [Header("Configurações do Ataque")]
     [SerializeField] private Transform pontoAtaque;
     [SerializeField] private float distanciaAtaque = 0.8f;
     [SerializeField] private int dano = 25;
     [SerializeField] private float ataqueCooldown = 0.4f;
     [SerializeField] private LayerMask enemyLayers;
+    [SerializeField] private bool bloquearMovimentoDuranteAtaque = false;
+    [SerializeField] private float duracaoBloqueioAtaque = 0.25f;
 
     [Header("Direção do Ataque")]
     [SerializeField] private float offsetX = 0.7f;
-    private int direcaoOlhar = 1;
+    private float direcaoOlhar = 1f;
 
     [Header("Animação e Referências")]
     [SerializeField] private Animator animator;
-    [SerializeField] private string attackTriggerName = "Attack";
+    [SerializeField] private string attackTriggerName = "Atacar";
 
+    private PlayerMovement playerMovement;
     private float proximoAtaque = 0f;
+    private int hashAtaque;
 
-    void Start()
+    private void Awake()
     {
-        if (animator == null)
-            animator = GetComponent<Animator>();
+        playerMovement = GetComponent<PlayerMovement>();
 
-            if (pontoAtaque != null)
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<Animator>();
+        }
+
+        hashAtaque = Animator.StringToHash(attackTriggerName);
+    }
+
+    private void Start()
+    {
+        if (pontoAtaque != null)
         {
             offsetX = Mathf.Abs(pontoAtaque.localPosition.x);
             AtualizarPosicaoPontoAtaque();
@@ -51,22 +64,27 @@ public class AtaqueJogador : MonoBehaviour{
 
     private void AtualizarDirecao()
     {
-        if (Keyboard.current == null) return;
+        float novaDirecao = direcaoOlhar;
 
-        float movimentoX = 0f;
-        if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
-            movimentoX -= 1f;
-        if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
-            movimentoX += 1f;
-
-        if (movimentoX > 0f && direcaoOlhar != 1)
+        if (playerMovement != null)
         {
-            direcaoOlhar = 1;
-            AtualizarPosicaoPontoAtaque();
+            novaDirecao = Mathf.Sign(playerMovement.DirecaoOlhar);
         }
-        else if (movimentoX < 0f && direcaoOlhar != -1)
+        else if (Keyboard.current != null)
         {
-            direcaoOlhar = -1;
+            float movimentoX = 0f;
+            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
+                movimentoX -= 1f;
+            if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
+                movimentoX += 1f;
+
+            if (movimentoX > 0f) novaDirecao = 1f;
+            else if (movimentoX < 0f) novaDirecao = -1f;
+        }
+
+        if (!Mathf.Approximately(novaDirecao, direcaoOlhar))
+        {
+            direcaoOlhar = novaDirecao;
             AtualizarPosicaoPontoAtaque();
         }
     }
@@ -84,15 +102,36 @@ public class AtaqueJogador : MonoBehaviour{
     {
         if (animator != null)
         {
-            animator.SetTrigger(attackTriggerName);
+            animator.SetTrigger(hashAtaque);
         }
+
+        if (bloquearMovimentoDuranteAtaque && playerMovement != null)
+        {
+            playerMovement.DefinirBloqueioMovimento(true);
+            Invoke(nameof(LiberarMovimentoAtaque), duracaoBloqueioAtaque);
+        }
+        AplicarDanoArea();
+    }
+
+    public void AplicarDanoArea()
+    {
+        if (pontoAtaque == null) return;
 
         Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(pontoAtaque.position, distanciaAtaque, enemyLayers);
 
         foreach (Collider2D enemy in hitEnemies)
         {
             Debug.Log($"Acertou {enemy.name} causando {dano} de dano!");
-            enemy.GetComponent<Teste>()?.TakeDamage(dano);
+
+            enemy.GetComponentInParent<Game.Combate.Vida>()?.ReceberDano(dano);
+        }
+    }
+
+    private void LiberarMovimentoAtaque()
+    {
+        if (playerMovement != null)
+        {
+            playerMovement.DefinirBloqueioMovimento(false);
         }
     }
 
