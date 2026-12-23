@@ -119,7 +119,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 160da6a33092ddb4db56f8be66eec9b5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArchDemonController
   player: {fileID: 0}
   playerTag: Player
@@ -130,9 +130,9 @@ MonoBehaviour:
   preferredDistance: 5
   distanceTolerance: 0.6
   startsFacingRight: 1
-  projectilePrefab: {fileID: 2188748657768442352, guid: 605b93146d966e440b2243c874d2ff10, type: 3}
+  projectilePrefab: {fileID: 79301006050716610, guid: f653d82fc76e3f94195a3e2cde046fd6, type: 3}
   projectileSpawnPoint: {fileID: 200008}
-  preparationEffectPrefab: {fileID: 6251172597722326870, guid: 3fe09bdf1a136ea45bd9072be47fbf40, type: 3}
+  preparationEffectPrefab: {fileID: 6251172597722326870, guid: 37de2194e7b543c47b7c75aff3ad94e8, type: 3}
   projectileSpeed: 7
   projectileDamage: 10
   projectileMaxDistance: 12

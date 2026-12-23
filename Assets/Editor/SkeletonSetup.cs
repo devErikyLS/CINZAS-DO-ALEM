@@ -188,7 +188,7 @@ public static class SkeletonSetup
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
         {
-            if (player.GetComponent<PlayerHealth2D>() == null) player.AddComponent<PlayerHealth2D>();
+            if (player.GetComponent<VidaJogador>() == null) player.AddComponent<VidaJogador>();
             serializedAI.FindProperty("player").objectReferenceValue = player.transform;
         }
         serializedAI.ApplyModifiedPropertiesWithoutUndo();
