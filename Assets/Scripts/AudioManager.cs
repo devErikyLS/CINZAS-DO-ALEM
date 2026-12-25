@@ -12,6 +12,7 @@ public class AudioManager : MonoBehaviour
     public AudioClip Inimigo;
     public AudioClip Morte;
     public AudioClip pulo;
+    public AudioClip parry;
 
     private void Start()
     {

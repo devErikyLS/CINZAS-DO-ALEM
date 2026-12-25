@@ -1,4 +1,5 @@
 using System.Collections;
+using Game.Combate;
 using UnityEngine;
 
 public class VidaJogador : MonoBehaviour, IDamageable
@@ -10,6 +11,7 @@ public class VidaJogador : MonoBehaviour, IDamageable
     [Header("Animação e Integração")]
     [SerializeField] private Animator animator;
     [SerializeField] private bool bloquearMovimentoAoTomarDano = false;
+    [SerializeField] private ParryJogador parryJogador;
 
     private int vidaAtual;
     private bool estaInvencivel = false;
@@ -23,29 +25,40 @@ public class VidaJogador : MonoBehaviour, IDamageable
     private void Awake()
     {
         vidaAtual = vidaMaxima;
-        hudJogador.AtualizarVida(vidaAtual, vidaMaxima);
         playerMovement = GetComponent<PlayerMovement>();
         reiniciarFase = GetComponent<ReiniciarFase>();
+
+        if (parryJogador == null)
+        {
+            parryJogador = GetComponent<ParryJogador>();
+        }
 
         if (animator == null)
         {
             animator = GetComponentInChildren<Animator>();
         }
+
+        AtualizarHUDVida();
     }
 
     public void TakeDamage(float quantidadeDano)
     {
         ReceberDano(Mathf.RoundToInt(quantidadeDano));
-        hudJogador.AtualizarVida(vidaAtual, vidaMaxima);
     }
 
     public void ReceberDano(int quantidadeDano)
     {
-        if (estaInvencivel || vidaAtual <= 0) return;
+        if (estaInvencivel || vidaAtual <= 0 || quantidadeDano <= 0) return;
 
-        vidaAtual -= quantidadeDano;
+        if (parryJogador != null && parryJogador.TentarApararDano())
+        {
+            Debug.Log("Parry bem-sucedido! Dano cancelado.");
+            return;
+        }
+
+        vidaAtual = Mathf.Max(0, vidaAtual - quantidadeDano);
         Debug.Log($"Jogador recebeu {quantidadeDano} de dano. Vida restante: {vidaAtual}");
-        hudJogador.AtualizarVida(vidaAtual, vidaMaxima);
+        AtualizarHUDVida();
 
         if (vidaAtual <= 0)
         {
@@ -59,6 +72,14 @@ public class VidaJogador : MonoBehaviour, IDamageable
             }
 
             StartCoroutine(AtivarInvencibilidade());
+        }
+    }
+
+    private void AtualizarHUDVida()
+    {
+        if (hudJogador != null)
+        {
+            hudJogador.AtualizarVida(vidaAtual, vidaMaxima);
         }
     }
 
@@ -84,10 +105,10 @@ public class VidaJogador : MonoBehaviour, IDamageable
     private void Morrer()
     {
         estaInvencivel = false;
+        AtualizarHUDVida();
 
         if (animator != null)
         {
-            hudJogador.AtualizarVida(vidaAtual, vidaMaxima);
             animator.SetBool(HashMorreu, true);
         }
 
@@ -106,6 +127,5 @@ public class VidaJogador : MonoBehaviour, IDamageable
         {
             reiniciarFase.AtivarEstadoMorte();
         }
-
     }
 }
