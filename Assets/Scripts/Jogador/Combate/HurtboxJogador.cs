@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class HurtboxJogador : MonoBehaviour, IDamageable
 {
+    private const int DanoContato = 10;
     private VidaJogador vidaJogador;
 
     private void Awake()
@@ -20,14 +21,19 @@ public class HurtboxJogador : MonoBehaviour, IDamageable
 
     private void OnTriggerEnter2D(Collider2D outro)
     {
-        if (vidaJogador == null) return;
+        if (vidaJogador != null && outro.CompareTag("AtaqueInimigo"))
+            vidaJogador.ReceberDano(DanoContato);
+    }
 
-        // Verifica se o objeto que encostou é um ataque de inimigo
-        if (outro.CompareTag("AtaqueInimigo"))
-        {
-            // IDamageable não expõe o valor do dano como uma propriedade.
-            // Dano padrão para espinhos, armadilhas e colisões sem configuração específica.
-            vidaJogador.ReceberDano(10);
-        }
+    private void OnCollisionEnter2D(Collision2D colisao)
+    {
+        if (vidaJogador != null && (colisao.collider.CompareTag("Spikes") || colisao.otherCollider.CompareTag("Spikes")))
+            vidaJogador.ReceberDano(DanoContato);
+    }
+
+    private void OnCollisionStay2D(Collision2D colisao)
+    {
+        if (vidaJogador != null && (colisao.collider.CompareTag("Spikes") || colisao.otherCollider.CompareTag("Spikes")))
+            vidaJogador.ReceberDano(DanoContato);
     }
 }
