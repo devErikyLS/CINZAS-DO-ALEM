@@ -377,6 +377,14 @@ public sealed class MinotaurBossController : MonoBehaviour
     {
         if (state == State.Dead) return;
         state = State.Dead;
+
+        if (player == null) FindPlayer();
+        if (player != null)
+        {
+            ReiniciarFase reiniciarFase = player.GetComponent<ReiniciarFase>();
+            if (reiniciarFase == null) reiniciarFase = player.GetComponentInParent<ReiniciarFase>();
+            if (reiniciarFase != null) reiniciarFase.AtivarEstadoVitoria();
+        }
         if (attackRoutine != null) StopCoroutine(attackRoutine);
         body.linearVelocity = Vector2.zero;
         body.simulated = false;
